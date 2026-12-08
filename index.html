@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rajasthan All-Exam Planner</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-app.js";
+        import { getFirestore, doc, setDoc } from "https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore.js";
+
+        const firebaseConfig = {
+            apiKey: "AIzaSyC-uVpgdRtWgvpn4Lakm4GdslmNDGrJLvM",
+            authDomain: "rajasthan-exam-e3e57.firebaseapp.com",
+            projectId: "rajasthan-exam-e3e57",
+            storageBucket: "rajasthan-exam-e3e57.firebasestorage.app",
+            messagingSenderId: "3602878206",
+            appId: "1:3602878206:web:0a8cc0b3947eb38ae71faf",
+            measurementId: "G-9XTFQ0J5EQ"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getFirestore(app);
+
+        window.saveData = async function(examName, progress) {
+            try {
+                await setDoc(doc(db, "users_data", "user_tracker"), {
+                    exam: examName,
+                    progress: progress,
+                    lastUpdated: new Date().toISOString()
+                }, { merge: true });
+                alert("Data saved to cloud!");
+            } catch (e) {
+                console.error("Error adding document: ", e);
+            }
+        };
+    </script>
+</head>
+<body class="bg-gray-100 font-sans">
+    <div id="app" class="max-w-md mx-auto bg-white min-h-screen shadow-lg flex flex-col">
+        <header class="bg-yellow-500 p-4 text-center font-bold text-lg text-white shadow">
+            Rajasthan All-Exam Planner
+        </header>
+        <div class="p-6 flex-1">
+            <h2 class="text-xl font-semibold mb-4">अपना टारगेट चुनें</h2>
+            <select id="examSelect" class="w-full p-2 border rounded mb-6">
+                <option value="CET Graduation">CET (Graduation Level)</option>
+                <option value="REET">REET (Pre & Mains)</option>
+                <option value="Rajasthan SI">Rajasthan Sub-Inspector (SI)</option>
+                <option value="Patwari">Patwari / VDO</option>
+            </select>
+            
+            <button onclick="window.saveData(document.getElementById('examSelect').value, 'Started')" class="w-full bg-green-600 text-white p-3 rounded font-bold shadow">
+         
+            </button>
+        </div>
+    </div>
+</body>
+</html>
+
+
